@@ -145,7 +145,7 @@ header .pb{background:linear-gradient(135deg,#ff9a3c,#e06500);color:#2a1200;bord
 .go{justify-self:center;min-width:220px;text-align:center;min-height:54px;font-size:19px}.pe{display:flex;gap:12px;flex-wrap:wrap}.mv{color:inherit}.dn .tl,.dn .opt,.dn .hn{display:none}
 @media(max-width:760px){.md{grid-template-columns:1fr;gap:14px}.md button{padding:18px;gap:9px}.pc{padding:18px 14px;gap:14px;margin:0}.big{padding:0 34px}.slot button,.tl button{min-width:54px;min-height:54px;font-size:27px}.slot i{width:54px;height:54px}.ph{gap:10px}.bk{padding:0 14px;font-size:15px}.go{width:100%}header .pb{order:-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+.crd{font-size:calc(var(--u)*.95);opacity:.6;margin-top:calc(var(--u)*1)}</style></head><body>
 <header id="hd"></header><main id="mn"></main>
 <footer><button id="pv">Trước</button><select id="sel" aria-label="Chọn slide"></select><span id="cnt"></span><button id="nx">Tiếp</button></footer>
 <dialog id="dg"><p id="dp" class="py keep"></p><div class="box" id="bx"></div><div class="bt"><button id="b0" class="a au">Nghe</button><button id="b1">Xem thứ tự nét</button><button id="b2">Tự viết thử</button><button id="b3">Đóng</button></div><p id="dm" style="margin-top:12px;min-height:27px;font-size:16px;color:var(--mut)"></p></dialog>
@@ -222,10 +222,10 @@ for(const [b,c] of [['#tp','nopy'],['#tv','novi']])$(b).onclick=e=>{const o=docu
 // audio (ready when audio.json + mp3 packs are present)
 let AU=null,packs={},cur=null,slow=false,seq=0;
 const stop=()=>{seq++;cur?.pause();cur=null;document.querySelectorAll('.a.on').forEach(x=>x.classList.remove('on'))};
-const pack=n=>packs[n]??=fetch(`a${n}.mp3`).then(r=>r.arrayBuffer());
+const pack=n=>packs[n]??=fetch(`b${n}.mp3`).then(r=>r.arrayBuffer());
 const play=async(el,sl)=>{const m=AU?.[el.dataset.a];if(!m)return;stop();const q=seq;el.classList.add('on');const b=await pack(m[0]);if(q!=seq)return;const u=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}));const a=cur=new Audio(u);a.playbackRate=slow||sl?.7:1;await new Promise(r=>{a.onended=a.onerror=a.onpause=r;a.play().catch(r)});URL.revokeObjectURL(u);el.classList.remove('on');return q==seq};
 $('#ts').onclick=()=>{slow=!slow;$('#ts').setAttribute('aria-pressed',slow);$('#ts').style.background=slow?'var(--soft)':''};
-fetch('audio.json').then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd')}}).catch(()=>{});
+fetch("audio2.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd')}}).catch(()=>{});
 // practice
 const BT='\u0304\u0301\u030c\u0300',nfc=s=>s.normalize('NFC'),flat=s=>nfc(s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,''));
 const cl=s=>nfc(s.toLowerCase()).replace(/v/g,'ü').replace(/[^a-zü\u00e0-\u01dc]/g,''),hz=s=>s.replace(/[^\u4e00-\u9fff]/g,'');
@@ -237,7 +237,7 @@ for(const d of Object.values(DB))d.s=uniq(d.s,x=>hz(x.h)).filter(x=>{const n=hz(
 const MD=[['Nghe, điền pinyin','Nghe từ rồi gõ phiên âm có dấu thanh.','nǐ hǎo','Gõ số để ra dấu: ni3 thành nǐ'],['Nghe, điền chữ Hán','Nghe từ rồi chọn đúng chữ để ghép lại.','你 好','Không cần cài bàn phím tiếng Trung'],['Nghe, điền cả câu chữ Hán','Nghe câu rồi xếp các chữ thành câu hoàn chỉnh.','你叫什么名字？','Quen rồi thì bật “Tự gõ”']];
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('hsk-'+k);localStorage.setItem('hsk-'+k,v)}catch(e){return null}};
 let Q=null,typ=mem('typ')=='1';
-const prHome=l=>{Q=null;const e=$('#mn .pr');e.innerHTML=`<h2>Bài tập thực hành Bài ${l}</h2><p class="sub">Làm lần lượt từ 1 đến 3. Mỗi lượt tối đa 10 câu, câu sai được làm lại.</p><div class="md">${MD.map(([a,b,x,n],k)=>{const m=mem(`b${l}-${k}`);return `<button data-md="${k}"><b class="nb">${k+1}</b><h3>${a}</h3><p>${b}</p><span class="xx" ${k?'lang="zh"':''}>${x}</span><span class="vi">${n}</span><span class="bs">${m?`Điểm cao nhất: ${m}`:'Bắt đầu'}</span></button>`}).join('')}</div>`};
+const prHome=l=>{Q=null;const e=$('#mn .pr');e.innerHTML=`<h2>Bài tập thực hành Bài ${l}</h2><p class="sub">Làm lần lượt từ 1 đến 3. Mỗi lượt tối đa 10 câu, câu sai được làm lại.</p><div class="md">${MD.map(([a,b,x,n],k)=>{const m=mem(`b${l}-${k}`);return `<button data-md="${k}"><b class="nb">${k+1}</b><h3>${a}</h3><p>${b}</p><span class="xx" ${k?'lang="zh"':''}>${x}</span><span class="vi">${n}</span><span class="bs">${m?`Điểm cao nhất: ${m}`:'Bắt đầu'}</span></button>`}).join('')}</div><p class="crd">Giọng đọc từ: Audio-CMN (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez), CC BY-SA 4.0, đã cắt khoảng lặng và chỉnh âm lượng</p>`};
 const prStart=(m,list)=>{const l=S[i].l,d=DB[l],src=m==2?d.s:d.w;const a=list||shuf(src).slice(0,10);Q={l,m,a,n:0,ok:0,bad:[],re:!!list};prQ()};
 const prQ=()=>{const e=$('#mn .pr'),x=Q.a[Q.n],m=Q.m;Q.done=0;Q.pick=[];Q.hint=0;
  if(m){const P0=m==1?[...x.h]:x.t.map(t=>t.h),pys=m==1?x.p.split(/[ -]/):x.t.map(t=>t.p),d=DB[Q.l];
