@@ -222,10 +222,10 @@ for(const [b,c] of [['#tp','nopy'],['#tv','novi']])$(b).onclick=e=>{const o=docu
 // audio (ready when audio.json + mp3 packs are present)
 let AU=null,packs={},cur=null,slow=false,seq=0;
 const stop=()=>{seq++;cur?.pause();cur=null;document.querySelectorAll('.a.on').forEach(x=>x.classList.remove('on'))};
-const pack=n=>packs[n]??=fetch(`b${n}.mp3`).then(r=>r.arrayBuffer());
+const pack=n=>packs[n]??=fetch(`c${n}.mp3`).then(r=>r.arrayBuffer());
 const play=async(el,sl)=>{const m=AU?.[el.dataset.a];if(!m)return;stop();const q=seq;el.classList.add('on');const b=await pack(m[0]);if(q!=seq)return;const u=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}));const a=cur=new Audio(u);a.playbackRate=slow||sl?.7:1;await new Promise(r=>{a.onended=a.onerror=a.onpause=r;a.play().catch(r)});URL.revokeObjectURL(u);el.classList.remove('on');return q==seq};
 $('#ts').onclick=()=>{slow=!slow;$('#ts').setAttribute('aria-pressed',slow);$('#ts').style.background=slow?'var(--soft)':''};
-fetch("audio2.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd')}}).catch(()=>{});
+fetch("audio3.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd')}}).catch(()=>{});
 // practice
 const BT='\u0304\u0301\u030c\u0300',nfc=s=>s.normalize('NFC'),flat=s=>nfc(s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,''));
 const cl=s=>nfc(s.toLowerCase()).replace(/v/g,'ü').replace(/[^a-zü\u00e0-\u01dc]/g,''),hz=s=>s.replace(/[^\u4e00-\u9fff]/g,'');
