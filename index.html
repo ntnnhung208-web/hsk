@@ -226,11 +226,11 @@ const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAg
 const unlock=()=>{if(unl||cur)return;unl=1;AE.src=SIL;AE.play().catch(()=>{})};
 ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
 const stop=()=>{seq++;if(cur)AE.pause();cur=null;fin?.();fin=null;document.querySelectorAll('.a.on').forEach(x=>x.classList.remove('on'))};
-const pack=n=>packs[n]??=fetch(`d${n}.mp3`).then(r=>r.arrayBuffer());
+const pack=n=>packs[n]??=fetch(`e${n}.mp3`).then(r=>r.arrayBuffer());
 const play=async(el,sl)=>{const m=AU?.[el.dataset.a];if(!m)return;stop();const q=seq;el.classList.add('on');const b=await pack(m[0]);if(q!=seq)return;const u=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}));cur=AE;AE.src=u;AE.defaultPlaybackRate=AE.playbackRate=slow||sl?.7:1;await new Promise(r=>{fin=r;AE.onended=AE.onerror=r;AE.play().catch(e=>{if(e.name!='AbortError')r()})});URL.revokeObjectURL(u);if(q==seq){cur=null;fin=null;}el.classList.remove('on');return q==seq};
 const warm=()=>{const m=AU?.[document.querySelector('#mn [data-a]')?.dataset.a];if(m)pack(m[0]).catch(()=>delete packs[m[0]])};
 $('#ts').onclick=()=>{slow=!slow;$('#ts').setAttribute('aria-pressed',slow);$('#ts').style.background=slow?'var(--soft)':''};
-fetch("audio4.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd');warm()}}).catch(()=>{});
+fetch("audio5.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd');warm()}}).catch(()=>{});
 // practice
 const BT='\u0304\u0301\u030c\u0300',nfc=s=>s.normalize('NFC'),flat=s=>nfc(s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,''));
 const cl=s=>nfc(s.toLowerCase()).replace(/v/g,'ü').replace(/[^a-zü\u00e0-\u01dc]/g,''),hz=s=>s.replace(/[^\u4e00-\u9fff]/g,'');
