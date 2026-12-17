@@ -226,11 +226,11 @@ const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAg
 const unlock=()=>{if(unl||cur)return;unl=1;AE.src=SIL;AE.play().catch(()=>{})};
 ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
 const stop=()=>{seq++;if(cur)AE.pause();cur=null;fin?.();fin=null;document.querySelectorAll('.a.on').forEach(x=>x.classList.remove('on'))};
-const pack=n=>packs[n]??=fetch(`c${n}.mp3`).then(r=>r.arrayBuffer());
+const pack=n=>packs[n]??=fetch(`d${n}.mp3`).then(r=>r.arrayBuffer());
 const play=async(el,sl)=>{const m=AU?.[el.dataset.a];if(!m)return;stop();const q=seq;el.classList.add('on');const b=await pack(m[0]);if(q!=seq)return;const u=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'}));cur=AE;AE.src=u;AE.defaultPlaybackRate=AE.playbackRate=slow||sl?.7:1;await new Promise(r=>{fin=r;AE.onended=AE.onerror=r;AE.play().catch(e=>{if(e.name!='AbortError')r()})});URL.revokeObjectURL(u);if(q==seq){cur=null;fin=null;}el.classList.remove('on');return q==seq};
 const warm=()=>{const m=AU?.[document.querySelector('#mn [data-a]')?.dataset.a];if(m)pack(m[0]).catch(()=>delete packs[m[0]])};
 $('#ts').onclick=()=>{slow=!slow;$('#ts').setAttribute('aria-pressed',slow);$('#ts').style.background=slow?'var(--soft)':''};
-fetch("audio3.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd');warm()}}).catch(()=>{});
+fetch("audio4.json").then(r=>r.ok?r.json():null).then(j=>{if(j){AU=j;document.body.classList.add('snd');warm()}}).catch(()=>{});
 // practice
 const BT='\u0304\u0301\u030c\u0300',nfc=s=>s.normalize('NFC'),flat=s=>nfc(s.normalize('NFD').replace(/[\u0304\u0301\u030c\u0300]/g,''));
 const cl=s=>nfc(s.toLowerCase()).replace(/v/g,'ü').replace(/[^a-zü\u00e0-\u01dc]/g,''),hz=s=>s.replace(/[^\u4e00-\u9fff]/g,'');
@@ -242,7 +242,7 @@ for(const d of Object.values(DB))d.s=uniq(d.s,x=>hz(x.h)).filter(x=>{const n=hz(
 const MD=[['Nghe, điền pinyin','Nghe từ rồi gõ phiên âm có dấu thanh.','nǐ hǎo','Gõ số để ra dấu: ni3 thành nǐ'],['Nghe, điền chữ Hán','Nghe từ rồi chọn đúng chữ để ghép lại.','你 好','Không cần cài bàn phím tiếng Trung'],['Nghe, điền cả câu chữ Hán','Nghe câu rồi xếp các chữ thành câu hoàn chỉnh.','你叫什么名字？','Quen rồi thì bật “Tự gõ”']];
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('hsk-'+k);localStorage.setItem('hsk-'+k,v)}catch(e){return null}};
 let Q=null,typ=mem('typ')=='1';
-const prHome=l=>{Q=null;const e=$('#mn .pr');e.innerHTML=`<h2>Bài tập thực hành Bài ${l}</h2><p class="sub">Làm lần lượt từ 1 đến 3. Mỗi lượt tối đa 10 câu, câu sai được làm lại.</p><div class="md">${MD.map(([a,b,x,n],k)=>{const m=mem(`b${l}-${k}`);return `<button data-md="${k}"><b class="nb">${k+1}</b><h3>${a}</h3><p>${b}</p><span class="xx" ${k?'lang="zh"':''}>${x}</span><span class="vi">${n}</span><span class="bs">${m?`Điểm cao nhất: ${m}`:'Bắt đầu'}</span></button>`}).join('')}</div><p class="crd">Giọng đọc từ: Audio-CMN (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez), CC BY-SA 4.0, đã cắt khoảng lặng và chỉnh âm lượng</p>`};
+const prHome=l=>{Q=null;const e=$('#mn .pr');e.innerHTML=`<h2>Bài tập thực hành Bài ${l}</h2><p class="sub">Làm lần lượt từ 1 đến 3. Mỗi lượt tối đa 10 câu, câu sai được làm lại.</p><div class="md">${MD.map(([a,b,x,n],k)=>{const m=mem(`b${l}-${k}`);return `<button data-md="${k}"><b class="nb">${k+1}</b><h3>${a}</h3><p>${b}</p><span class="xx" ${k?'lang="zh"':''}>${x}</span><span class="vi">${n}</span><span class="bs">${m?`Điểm cao nhất: ${m}`:'Bắt đầu'}</span></button>`}).join('')}</div><p class="crd">Giọng đọc chữ lẻ: Audio-CMN (Yue Tan, Chen Wang, Nicolas Vion, Hugo Lopez), CC BY-SA 4.0, đã cắt khoảng lặng và chỉnh âm lượng</p>`};
 const prStart=(m,list)=>{const l=S[i].l,d=DB[l],src=m==2?d.s:d.w;const a=list||shuf(src).slice(0,10);Q={l,m,a,n:0,ok:0,bad:[],re:!!list};prQ()};
 const prQ=()=>{const e=$('#mn .pr'),x=Q.a[Q.n],m=Q.m;Q.done=0;Q.pick=[];Q.hint=0;
  if(m){const P0=m==1?[...x.h]:x.t.map(t=>t.h),pys=m==1?x.p.split(/[ -]/):x.t.map(t=>t.p),d=DB[Q.l];
